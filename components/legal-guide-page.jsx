@@ -3,6 +3,19 @@ import { ArrowUpRight, Clock, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { ConsultationBand, SiteFooter, SiteHeader } from '@/components/site-shell'
 import { site, specialistResources } from '@/lib/site-data'
 
+// Official government, court and bar council sources are always linked; other sources beyond the first stay plain text.
+const OFFICIAL_SOURCE_HOST = /(\.gov\.pk|\.gos\.pk|\.gov|\.gov\.uk|\.gc\.ca|\.int)$|(^|\.)canada\.ca$|barcouncil\.(org|com)$/
+const UNAVAILABLE_SOURCE_URLS = new Set(['https://fja.gov.pk/symposium2024/laws_publications/women_laws_list.pdf'])
+
+function isOfficialSource(url = '') {
+  if (UNAVAILABLE_SOURCE_URLS.has(url)) return false
+  try {
+    return OFFICIAL_SOURCE_HOST.test(new URL(url).hostname.toLowerCase())
+  } catch {
+    return false
+  }
+}
+
 function idFromTitle(value = '') {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
@@ -158,7 +171,7 @@ export default function LegalGuidePage({ guide }) {
 
             {guide.faqs?.length > 0 && <section className="kb-faq" id="frequently-asked-questions"><h2>Frequently Asked Questions</h2>{guide.faqs.map((faq) => <div className="kb-faq-item" key={faq.q}><h3>{faq.q}</h3><p>{faq.a}</p></div>)}</section>}
 
-            {guide.sources?.length > 0 && <section className="kb-sources" id="official-sources"><h2>Official Sources and Further Reading</h2><p>Legal procedures change through statutes, rules, notifications and administrative practice. Check the current official source before acting on a time-sensitive requirement.</p><div className="kb-source-list">{guide.sources.map((source, i) => i === 0 ? <a href={source.url} key={source.url} target="_blank" rel="noreferrer"><span>{source.label}</span><ArrowUpRight size={14} /></a> : <div className="kb-source-text" key={`${source.url}-${i}`}><span>{source.label}</span></div>)}</div></section>}
+            {guide.sources?.length > 0 && <section className="kb-sources" id="official-sources"><h2>Official Sources and Further Reading</h2><p>Legal procedures change through statutes, rules, notifications and administrative practice. Check the current official source before acting on a time-sensitive requirement.</p><div className="kb-source-list">{guide.sources.map((source, i) => i === 0 || isOfficialSource(source.url) ? <a href={source.url} key={`${source.url}-${i}`} target="_blank" rel="noreferrer"><span>{source.label}</span><ArrowUpRight size={14} /></a> : <div className="kb-source-text" key={`${source.url}-${i}`}><span>{source.label}</span></div>)}</div></section>}
 
             {guide.recommended?.length > 0 && <section className="kb-sources" id="recommended-legal-help"><h2>{guide.recommendedTitle || 'Recommended Legal Help'}</h2>{guide.recommendedIntro && <p>{guide.recommendedIntro}</p>}<div className="kb-source-list">{guide.recommended.map((item) => <div className="kb-source-text" key={item.url}><span>{item.label}</span></div>)}</div></section>}
 
