@@ -10,8 +10,8 @@ export const metadata = {
 // Contact-page-only offices (owner instruction 24 Nov 2026). Kept out of
 // site.offices so the shared footer stays unchanged. WhatsApp only.
 const contactPageOffices = [
-  { city: 'Hyderabad', label: 'Hyderabad Office', address: 'Behlum Heights, Civil Court Road, Hyderabad, Sindh.', whatsapp: '0333-1127830' },
-  { city: 'Faisalabad', label: 'Faisalabad Office', address: 'Jalal Law Chambers, Near Bakhshi Khana, District Courts, Faisalabad.', whatsapp: '0333-1127830' },
+  { city: 'Hyderabad', label: 'Hyderabad Office', address: 'Behlum Heights, Civil Court Road, Hyderabad, Sindh.', whatsapp: '0333-1127835' },
+  { city: 'Faisalabad', label: 'Faisalabad Office', address: 'Jalal Law Chambers, Near Bakhshi Khana, District Courts, Faisalabad.', whatsapp: '0333-1127835' },
 ]
 
 function whatsappHref(phone) {

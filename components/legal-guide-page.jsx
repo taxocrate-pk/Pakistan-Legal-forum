@@ -45,7 +45,7 @@ function OfficeStrip({ guide }) {
         </div>
         <div className="kb-office-actions">
           <a className="button button-gold" href={`https://wa.me/${cleanPhone(phone)}`}><MessageCircle size={16} /> {guide.whatsappLabel || 'Ask on WhatsApp'}</a>
-          <a className="kb-office-call" href={`tel:+${cleanPhone(phone)}`}><Phone size={14} /> {phone}</a>
+          <a className="kb-office-call" href={`https://wa.me/${String(cleanPhone(phone)).replace(/\D/g, "").replace(/^0/, "92")}`}><Phone size={14} /> {phone}</a>
           <span className="kb-office-hours"><Clock size={14} /> Calls 10 am – 10 pm · WhatsApp 24 hours, 7 days</span>
         </div>
       </div>
@@ -73,7 +73,7 @@ function JsonLd({ guide }) {
     url: site.url,
     logo: { '@type': 'ImageObject', url: logoUrl },
     email: site.email,
-    ...(guide.dna207d ? { telephone: '+92-333-2316871', openingHours: 'Mo-Su 10:00-22:00' } : {}),
+    ...(guide.dna207d ? { telephone: '+92-333-1127835', openingHours: 'Mo-Su 10:00-22:00' } : {}),
   }
   const graph = [
     organization,
