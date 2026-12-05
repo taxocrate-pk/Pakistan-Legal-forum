@@ -167,7 +167,7 @@ export function SiteFooter({ dna207d = false } = {}) {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© 2026 Pakistan Legal Forum · General legal information, not a substitute for advice on individual facts.{dna207d && <> · Creation: <a href="https://digitocrate.com/" target="_blank">DIGITOCRATE</a> – Promotion: <a href="https://seocontentmaster.com/" target="_blank">SEO CONTENT MASTER</a></>}</span>
+        <span>© 2023 Pakistan Legal Forum · General legal information, not a substitute for advice on individual facts.{dna207d && <> · Creation: <a href="https://digitocrate.com/" target="_blank">DIGITOCRATE</a> – Promotion: <a href="https://seocontentmaster.com/" target="_blank">SEO CONTENT MASTER</a></>}</span>
         <div><Link href="/privacy-policy/">Privacy</Link><Link href="/terms-of-service/">Terms</Link><Link href="/contact-us/">Contact</Link></div>
       </div>
     </footer>

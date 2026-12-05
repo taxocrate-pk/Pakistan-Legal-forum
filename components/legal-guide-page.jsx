@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowUpRight, Clock, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { ArrowUpRight, MapPin, MessageCircle } from 'lucide-react'
 import { ConsultationBand, SiteFooter, SiteHeader } from '@/components/site-shell'
 import { site, specialistResources } from '@/lib/site-data'
 
@@ -45,8 +45,8 @@ function OfficeStrip({ guide }) {
         </div>
         <div className="kb-office-actions">
           <a className="button button-gold" href={`https://wa.me/${cleanPhone(phone)}`}><MessageCircle size={16} /> {guide.whatsappLabel || 'Ask on WhatsApp'}</a>
-          <a className="kb-office-call" href={`https://wa.me/${String(cleanPhone(phone)).replace(/\D/g, "").replace(/^0/, "92")}`}><Phone size={14} /> {phone}</a>
-          <span className="kb-office-hours"><Clock size={14} /> Calls 10 am – 10 pm · WhatsApp 24 hours, 7 days</span>
+          <a className="kb-office-call" href={`https://wa.me/${String(cleanPhone(phone)).replace(/\D/g, "").replace(/^0/, "92")}`}><MessageCircle size={14} /> WhatsApp {phone}</a>
+          <span className="kb-office-hours"><MessageCircle size={14} /> WhatsApp only — messages answered 7 days a week</span>
         </div>
       </div>
     </section>
