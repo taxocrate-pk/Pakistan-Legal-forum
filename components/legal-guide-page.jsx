@@ -73,7 +73,7 @@ function JsonLd({ guide }) {
     url: site.url,
     logo: { '@type': 'ImageObject', url: logoUrl },
     email: site.email,
-    ...(guide.dna207d ? { telephone: '+92-333-1127835', openingHours: 'Mo-Su 10:00-22:00' } : {}),
+    ...(guide.dna207d ? { telephone: '+92-316-6644789', openingHours: 'Mo-Su 10:00-22:00' } : {}),
   }
   const graph = [
     organization,
