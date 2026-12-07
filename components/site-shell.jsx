@@ -116,10 +116,8 @@ export function SiteHeader({ interior = false }) {
 }
 
 const dnaFooterOffices = [
-  { key: 'k1', label: 'Office 1 — DHA Phase 7', address: 'DHA Phase 7, Karachi' },
-  { key: 'k2', label: 'Office 2 — Gulistan-e-Jauhar', address: 'Gulistan-e-Jauhar, Karachi' },
-  { key: 'isb', label: 'Islamabad Office', address: 'G-9 Markaz, Islamabad' },
-  { key: 'lhr', label: 'Lahore Office', address: 'Chauburji, Lahore' },
+  { key: 'k1', label: 'Head Office', address: 'Main Jami Commercial, Phase 7, DHA, Karachi' },
+  { key: 'br', label: 'Branches', address: 'Islamabad, Lahore, Hyderabad, Faisalabad (by appointment)' },
 ]
 
 // `dna207d` opts a page into the SEO DNA 2.07D footer (D8 credit, D9 office
@@ -162,6 +160,7 @@ export function SiteFooter({ dna207d = false } = {}) {
                 <span>{office.address}</span>
               </div>
             ))}
+          {!dna207d && <div className="footer-office"><strong><MapPin size={13} /> Branches</strong><span>{site.branches.replace('Branches: ', '')}</span></div>}
           <a className="footer-contact-line" href={`https://wa.me/${cleanPhone(site.phones.karachi)}`} target="_blank" rel="noopener"><MessageCircle size={14} /> WhatsApp {site.phones.karachi}</a>
           {dna207d && <span className="footer-contact-line">WhatsApp 24 hours, 7 days</span>}
         </div>

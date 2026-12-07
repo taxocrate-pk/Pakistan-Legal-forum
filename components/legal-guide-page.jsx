@@ -28,10 +28,8 @@ function cleanPhone(phone = '') {
 // for guides that opt in with `dna207d: true`, so unrefined (protected) pages
 // keep their current output until the owner approves a site-wide rollout.
 export const dnaOffices = [
-  { label: 'Office 1 — DHA Phase 7', city: 'Karachi' },
-  { label: 'Office 2 — Gulistan-e-Jauhar', city: 'Karachi' },
-  { label: 'Islamabad Office — G-9 Markaz', city: 'Islamabad' },
-  { label: 'Lahore Office — Chauburji', city: 'Lahore' },
+  { label: 'Head Office', city: 'Main Jami Commercial, Phase 7, DHA, Karachi' },
+  { label: 'Branches', city: 'Islamabad, Lahore, Hyderabad, Faisalabad (by appointment)' },
 ]
 
 function OfficeStrip({ guide }) {
