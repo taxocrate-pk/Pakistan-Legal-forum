@@ -60,6 +60,7 @@ export default function Page() {
       <div className="container hero-content">
         <h1>Pakistani Law, Legal Guides<br /><span className="hero-accent">&amp; Legal Advice</span><br />for Every Pakistani.</h1>
         <p className="hero-copy">A knowledge base for individuals, families, businesses and professionals who need to understand Pakistani law, documents and procedure before choosing the next legal step.</p>
+        <h2 className="hero-h2">Pakistani Law and Legal Guides: Documents, Procedure and Advice</h2>
         <div className="hero-actions"><a className="button button-gold" href="#knowledge-base">Explore legal guides <ArrowUpRight size={16} /></a><Link className="button button-outline-light" href="/contact-us/">Contact Pakistan Legal Forum</Link></div>
         <p className="hero-note"><span /> Informative, Pakistan-focused and official-source conscious</p>
       </div>
