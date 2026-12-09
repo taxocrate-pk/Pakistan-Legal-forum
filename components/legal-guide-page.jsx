@@ -135,6 +135,7 @@ export default function LegalGuidePage({ guide }) {
         <div className="container kb-layout">
           <article className="kb-article">
             {guide.summary && <div className="kb-summary">{(guide.dna207d || guide.headingFix) ? <h2 className="kb-summary-h2" id="executive-summary">{guide.summaryTitle || 'Executive Summary'}</h2> : <strong>{guide.summaryTitle || 'Key legal position'}</strong>}{Array.isArray(guide.summary) ? guide.summary.map((paragraph, index) => <p key={`summary-${index}`}>{paragraph}</p>) : <p>{guide.summary}</p>}</div>}
+            {guide.scope && <aside className="kb-note kb-scope"><strong>{guide.scope.title}: </strong>{guide.scope.text} <a href={guide.scope.href} target="_blank" rel="noopener">{guide.scope.linkLabel}</a>.</aside>}
             <GuideFigure image={guide.images?.[0]} />
             {(guide.dna207d || guide.headingFix) && guide.introTitle
               ? <section id={idFromTitle(guide.introTitle)}><h2>{guide.introTitle}</h2>{guide.intro?.map((paragraph, index) => <p key={`intro-${index}`}>{paragraph}</p>)}</section>
