@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowUpRight, MapPin, MessageCircle } from 'lucide-react'
 import { ConsultationBand, SiteFooter, SiteHeader } from '@/components/site-shell'
 import { site, specialistResources } from '@/lib/site-data'
+import { organizationNode } from '@/lib/schema'
 
 // Official government, court and bar council sources are always linked; other sources beyond the first stay plain text.
 const OFFICIAL_SOURCE_HOST = /(\.gov\.pk|\.gos\.pk|\.gov|\.gov\.uk|\.gc\.ca|\.int)$|(^|\.)canada\.ca$|barcouncil\.(org|com)$/
@@ -44,7 +45,7 @@ function OfficeStrip({ guide }) {
         <div className="kb-office-actions">
           <a className="button button-gold" href={`https://wa.me/${cleanPhone(phone)}`}><MessageCircle size={16} /> {guide.whatsappLabel || 'Ask on WhatsApp'}</a>
           <a className="kb-office-call" href={`https://wa.me/${String(cleanPhone(phone)).replace(/\D/g, "").replace(/^0/, "92")}`}><MessageCircle size={14} /> WhatsApp {phone}</a>
-          <span className="kb-office-hours"><MessageCircle size={14} /> WhatsApp only — messages answered 7 days a week</span>
+          <span className="kb-office-hours"><MessageCircle size={14} /> WhatsApp or call, {site.contactHours}</span>
         </div>
       </div>
     </section>
@@ -62,19 +63,21 @@ function GuideFigure({ image }) {
 
 function JsonLd({ guide }) {
   const url = `${site.url}/${guide.slug}/`
-  const logoUrl = `${site.url}/icon.svg`
   const imageUrl = guide.images?.length ? `${site.url}${guide.images[0].src}` : `${site.url}/paklegal-court.png`
-  const organization = {
-    '@type': 'Organization',
-    '@id': `${site.url}/#organization`,
-    name: site.name,
-    url: site.url,
-    logo: { '@type': 'ImageObject', url: logoUrl },
-    email: site.email,
-    ...(guide.dna207d ? { telephone: '+92-316-6644789', openingHours: 'Mo-Su 10:00-22:00' } : {}),
-  }
+  const organization = organizationNode()
+  // Owner designation (9 Dec 2026): used in the credit block, bylines and JSON-LD.
+  const mohsin = /Syed Mohsin Ali Shah/.test(guide.credit?.reviewedBy || '')
+    ? {
+        '@type': 'Person',
+        '@id': `${site.url}/#syed-mohsin-ali-shah`,
+        name: 'Syed Mohsin Ali Shah',
+        jobTitle: 'Senior Taxation & Corporate Consulting Lawyer',
+        sameAs: ['https://caselaw.shc.gov.pk/caselaw/view-file/MjYxNzk2Y2Ztcy1kYzgz'],
+      }
+    : null
   const graph = [
     organization,
+    ...(mohsin ? [mohsin] : []),
     {
       '@type': 'Article',
       '@id': `${url}#article`,
@@ -83,7 +86,7 @@ function JsonLd({ guide }) {
       image: [imageUrl],
       dateModified: guide.reviewed,
       datePublished: guide.published || guide.reviewed,
-      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url, ...(mohsin ? { reviewedBy: { '@id': mohsin['@id'] } } : {}) },
       author: { '@id': `${site.url}/#organization` },
       publisher: { '@id': `${site.url}/#organization` },
       inLanguage: 'en-PK',
@@ -121,10 +124,10 @@ export default function LegalGuidePage({ guide }) {
             <div className="kb-breadcrumbs"><Link href="/">Home</Link><span>/</span><span>{guide.category}</span><span>/</span><span>{guide.shortTitle || guide.h1}</span></div>
             <p className="eyebrow">{guide.eyebrow || guide.category}</p>
             <h1>{guide.h1}</h1>
+            {guide.dek && <p className="kb-dek">{guide.dek}</p>}
             {guide.heroH2 && <h2 className="kb-hero-h2">{guide.heroH2}</h2>}
             {guide.heroOffice && <p className="kb-hero-office"><strong>{guide.heroOffice.label}:</strong> {guide.heroOffice.address}. <em>Meetings by appointment — please WhatsApp first.</em></p>}
             {!guide.dna207d && <div className="kb-hero-actions"><a className="button button-gold" href="https://wa.me/923166644789" target="_blank" rel="noopener">WhatsApp 0316-6644789</a></div>}
-            <p className="kb-dek">{guide.dek}</p>
             {guide.dna207d && <div className="kb-hero-actions"><a className="button button-gold" href={`https://wa.me/${cleanPhone(site.phones.karachi)}`}><MessageCircle size={16} /> {guide.whatsappLabel || 'Ask on WhatsApp'}</a></div>}
             <div className="kb-meta"><span>Guide reviewed: {guide.reviewedLabel}</span><span>Pakistan legal information</span><span>Official-source checks included</span></div>
           </div>
@@ -135,6 +138,7 @@ export default function LegalGuidePage({ guide }) {
         <div className="container kb-layout">
           <article className="kb-article">
             {guide.summary && <div className="kb-summary">{(guide.dna207d || guide.headingFix) ? <h2 className="kb-summary-h2" id="executive-summary">{guide.summaryTitle || 'Executive Summary'}</h2> : <strong>{guide.summaryTitle || 'Key legal position'}</strong>}{Array.isArray(guide.summary) ? guide.summary.map((paragraph, index) => <p key={`summary-${index}`}>{paragraph}</p>) : <p>{guide.summary}</p>}</div>}
+            {guide.scope && <aside className="kb-note kb-scope"><strong>{guide.scope.title}: </strong>{guide.scope.text} <a href={guide.scope.href} target="_blank" rel="noopener">{guide.scope.linkLabel}</a>.</aside>}
             <GuideFigure image={guide.images?.[0]} />
             {(guide.dna207d || guide.headingFix) && guide.introTitle
               ? <section id={idFromTitle(guide.introTitle)}><h2>{guide.introTitle}</h2>{guide.intro?.map((paragraph, index) => <p key={`intro-${index}`}>{paragraph}</p>)}</section>
