@@ -73,8 +73,19 @@ function JsonLd({ guide }) {
     email: site.email,
     ...(guide.dna207d ? { telephone: '+92-316-6644789', openingHours: 'Mo-Su 10:00-22:00' } : {}),
   }
+  // Owner designation (9 Dec 2026): used in the credit block, bylines and JSON-LD.
+  const mohsin = /Syed Mohsin Ali Shah/.test(guide.credit?.reviewedBy || '')
+    ? {
+        '@type': 'Person',
+        '@id': `${site.url}/#syed-mohsin-ali-shah`,
+        name: 'Syed Mohsin Ali Shah',
+        jobTitle: 'Senior Taxation & Corporate Consulting Lawyer',
+        sameAs: ['https://caselaw.shc.gov.pk/caselaw/view-file/MjYxNzk2Y2Ztcy1kYzgz'],
+      }
+    : null
   const graph = [
     organization,
+    ...(mohsin ? [mohsin] : []),
     {
       '@type': 'Article',
       '@id': `${url}#article`,
@@ -83,7 +94,7 @@ function JsonLd({ guide }) {
       image: [imageUrl],
       dateModified: guide.reviewed,
       datePublished: guide.published || guide.reviewed,
-      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url, ...(mohsin ? { reviewedBy: { '@id': mohsin['@id'] } } : {}) },
       author: { '@id': `${site.url}/#organization` },
       publisher: { '@id': `${site.url}/#organization` },
       inLanguage: 'en-PK',
