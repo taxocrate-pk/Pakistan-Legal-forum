@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
   const url = `${site.url}/${guide.slug}/`
   return {
     title: guide.metaTitleAbsolute ? { absolute: guide.metaTitle } : guide.metaTitle || guide.shortTitle || guide.h1,
-    description: slug === 'secp-company-registration-in-pakistan' ? (guide.metaDescription ?? guide.description) : guide.description,
+    description: guide.metaDescription ?? guide.description,
     alternates: { canonical: url },
     openGraph: {
       title: guide.h1,
