@@ -44,7 +44,7 @@ function OfficeStrip({ guide }) {
         <div className="kb-office-actions">
           <a className="button button-gold" href={`https://wa.me/${cleanPhone(phone)}`}><MessageCircle size={16} /> {guide.whatsappLabel || 'Ask on WhatsApp'}</a>
           <a className="kb-office-call" href={`https://wa.me/${String(cleanPhone(phone)).replace(/\D/g, "").replace(/^0/, "92")}`}><MessageCircle size={14} /> WhatsApp {phone}</a>
-          <span className="kb-office-hours"><MessageCircle size={14} /> WhatsApp only — messages answered 7 days a week</span>
+          <span className="kb-office-hours"><MessageCircle size={14} /> WhatsApp or call, {site.contactHours}</span>
         </div>
       </div>
     </section>
@@ -71,7 +71,8 @@ function JsonLd({ guide }) {
     url: site.url,
     logo: { '@type': 'ImageObject', url: logoUrl },
     email: site.email,
-    ...(guide.dna207d ? { telephone: '+92-316-6644789', openingHours: 'Mo-Su 10:00-22:00' } : {}),
+    telephone: site.telephoneSchema,
+    openingHours: site.contactHoursSchema,
   }
   // Owner designation (9 Dec 2026): used in the credit block, bylines and JSON-LD.
   const mohsin = /Syed Mohsin Ali Shah/.test(guide.credit?.reviewedBy || '')

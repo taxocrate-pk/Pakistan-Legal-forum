@@ -162,7 +162,7 @@ export function SiteFooter({ dna207d = false } = {}) {
             ))}
           {!dna207d && <div className="footer-office"><strong><MapPin size={13} /> Branches</strong><span>{site.branches.replace('Branches: ', '')}</span></div>}
           <a className="footer-contact-line" href={`https://wa.me/${cleanPhone(site.phones.karachi)}`} target="_blank" rel="noopener"><MessageCircle size={14} /> WhatsApp {site.phones.karachi}</a>
-          {dna207d && <span className="footer-contact-line">WhatsApp 24 hours, 7 days</span>}
+          <span className="footer-contact-line">WhatsApp or call, {site.contactHours}</span>
         </div>
       </div>
       <div className="container footer-bottom">
