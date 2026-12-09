@@ -121,10 +121,10 @@ export default function LegalGuidePage({ guide }) {
             <div className="kb-breadcrumbs"><Link href="/">Home</Link><span>/</span><span>{guide.category}</span><span>/</span><span>{guide.shortTitle || guide.h1}</span></div>
             <p className="eyebrow">{guide.eyebrow || guide.category}</p>
             <h1>{guide.h1}</h1>
+            {guide.dek && <p className="kb-dek">{guide.dek}</p>}
             {guide.heroH2 && <h2 className="kb-hero-h2">{guide.heroH2}</h2>}
             {guide.heroOffice && <p className="kb-hero-office"><strong>{guide.heroOffice.label}:</strong> {guide.heroOffice.address}. <em>Meetings by appointment — please WhatsApp first.</em></p>}
             {!guide.dna207d && <div className="kb-hero-actions"><a className="button button-gold" href="https://wa.me/923166644789" target="_blank" rel="noopener">WhatsApp 0316-6644789</a></div>}
-            <p className="kb-dek">{guide.dek}</p>
             {guide.dna207d && <div className="kb-hero-actions"><a className="button button-gold" href={`https://wa.me/${cleanPhone(site.phones.karachi)}`}><MessageCircle size={16} /> {guide.whatsappLabel || 'Ask on WhatsApp'}</a></div>}
             <div className="kb-meta"><span>Guide reviewed: {guide.reviewedLabel}</span><span>Pakistan legal information</span><span>Official-source checks included</span></div>
           </div>
