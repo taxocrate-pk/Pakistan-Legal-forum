@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowUpRight, MapPin, MessageCircle } from 'lucide-react'
 import { ConsultationBand, SiteFooter, SiteHeader } from '@/components/site-shell'
 import { site, specialistResources } from '@/lib/site-data'
+import { organizationNode } from '@/lib/schema'
 
 // Official government, court and bar council sources are always linked; other sources beyond the first stay plain text.
 const OFFICIAL_SOURCE_HOST = /(\.gov\.pk|\.gos\.pk|\.gov|\.gov\.uk|\.gc\.ca|\.int)$|(^|\.)canada\.ca$|barcouncil\.(org|com)$/
@@ -62,18 +63,8 @@ function GuideFigure({ image }) {
 
 function JsonLd({ guide }) {
   const url = `${site.url}/${guide.slug}/`
-  const logoUrl = `${site.url}/icon.svg`
   const imageUrl = guide.images?.length ? `${site.url}${guide.images[0].src}` : `${site.url}/paklegal-court.png`
-  const organization = {
-    '@type': 'Organization',
-    '@id': `${site.url}/#organization`,
-    name: site.name,
-    url: site.url,
-    logo: { '@type': 'ImageObject', url: logoUrl },
-    email: site.email,
-    telephone: site.telephoneSchema,
-    openingHours: site.contactHoursSchema,
-  }
+  const organization = organizationNode()
   // Owner designation (9 Dec 2026): used in the credit block, bylines and JSON-LD.
   const mohsin = /Syed Mohsin Ali Shah/.test(guide.credit?.reviewedBy || '')
     ? {

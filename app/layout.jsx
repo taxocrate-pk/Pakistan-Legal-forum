@@ -1,4 +1,5 @@
 import { Analytics } from '@vercel/analytics/next'
+import { sitewideSchema } from '@/lib/schema'
 import './globals.css'
 import './knowledge-base.css'
 import './utility.css'
@@ -29,5 +30,5 @@ export const metadata = {
 export const viewport = { colorScheme: 'light', themeColor: '#0c1c2c', userScalable: true }
 
 export default function RootLayout({ children }) {
-  return <html lang="en-PK"><body className="antialiased">{children}{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
+  return <html lang="en-PK"><body className="antialiased"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(sitewideSchema()) }} />{children}{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
 }
