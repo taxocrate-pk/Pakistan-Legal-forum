@@ -1,0 +1,13 @@
+/* Heading font-size DNA (owner rule 11 Dec 2026): desktop H1 48 / H2 28 / H3 22, mobile 36 / 24 / 20, weight 700. One place for the whole site. */
+.kb-hero h1,.utility-hero h1,.hero h1{font-size:48px;font-weight:700}
+.kb-hero-h2{font-size:28px;font-weight:700}
+.kb-article h2,.utility-copy h2,.kb-article .kb-summary h2.kb-summary-h2{font-size:28px;font-weight:700}
+.kb-article h3,.utility-copy h3,.kb-faq-item h3{font-size:22px;font-weight:700}
+.section-intro h2,.why-statement h2,.consultation h2{font-size:28px;font-weight:700}
+.service-card h3,.why-list h3,.city-card h3{font-size:22px;font-weight:700}
+@media(max-width:600px){
+.kb-hero h1,.utility-hero h1,.hero h1{font-size:36px}
+.kb-hero-h2{font-size:24px}
+.kb-article h2,.utility-copy h2,.kb-article .kb-summary h2.kb-summary-h2,.section-intro h2,.why-statement h2,.consultation h2{font-size:24px}
+.kb-article h3,.utility-copy h3,.kb-faq-item h3,.service-card h3,.why-list h3,.city-card h3{font-size:20px}
+}

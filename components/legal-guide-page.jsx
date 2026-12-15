@@ -45,7 +45,7 @@ function OfficeStrip({ guide }) {
         <div className="kb-office-actions">
           <a className="button button-gold" href={`https://wa.me/${cleanPhone(phone)}`}><MessageCircle size={16} /> {guide.whatsappLabel || 'Ask on WhatsApp'}</a>
           <a className="kb-office-call" href={`https://wa.me/${String(cleanPhone(phone)).replace(/\D/g, "").replace(/^0/, "92")}`}><MessageCircle size={14} /> WhatsApp {phone}</a>
-          <span className="kb-office-hours"><MessageCircle size={14} /> WhatsApp or call, {site.contactHours}</span>
+          <span className="kb-office-hours"><MessageCircle size={14} /> WhatsApp, {site.contactHours}</span>
         </div>
       </div>
     </section>
