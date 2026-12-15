@@ -143,7 +143,7 @@ export function SiteFooter({ dna207d = false } = {}) {
         </div>
         <div>
           <h4>Specialist resources</h4>
-          {specialistResources.map((item) => <a key={item.url} href={item.url} target="_blank" rel="nofollow noopener">{item.name}</a>)}
+          {specialistResources.slice(0, 2).map((item) => <a key={item.url} href={item.url} target="_blank" rel="nofollow noopener">{item.name}</a>)}
         </div>
         <div className="footer-offices">
           <h4>Office network</h4>
@@ -162,7 +162,7 @@ export function SiteFooter({ dna207d = false } = {}) {
             ))}
           {!dna207d && <div className="footer-office"><strong><MapPin size={13} /> Branches</strong><span>{site.branches.replace('Branches: ', '')}</span></div>}
           <a className="footer-contact-line" href={`https://wa.me/${cleanPhone(site.phones.karachi)}`} target="_blank" rel="noopener"><MessageCircle size={14} /> WhatsApp {site.phones.karachi}</a>
-          <span className="footer-contact-line">WhatsApp or call, {site.contactHours}</span>
+          <span className="footer-contact-line">WhatsApp, {site.contactHours}</span>
         </div>
       </div>
       <div className="container footer-bottom">

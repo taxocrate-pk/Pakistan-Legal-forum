@@ -5,6 +5,7 @@ import './knowledge-base.css'
 import './utility.css'
 import './shell.css'
 import './navigation.css'
+import './heading-dna.css'
 
 export const metadata = {
   metadataBase: new URL('https://paklegal.com.pk'),
